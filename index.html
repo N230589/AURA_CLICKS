@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aura Clicks | Every Click Tells a Story</title>
+
+    <link rel="icon" href="images/logo.png">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                AURA <span>CLICKS.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span id="cart">Click</span>
+                <button id="themeBtn">🌙</button>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="small-title">WELCOME TO AURA CLICKS</p>
+
+                <h1>We Capture Your
+                    <span>Beautiful Moments</span>
+                </h1>
+
+                <p id="greeting"></p>
+
+                <p class="hero-text">
+                    From beautiful weddings to unforgettable celebrations,
+                    we turn your special moments into lifelong memories.
+                </p>
+
+                <a href="#services" class="btn">Explore Our Services</a>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="images/hero.jpg"
+                     alt="Beautiful wedding photography">
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section about">
+
+            <p class="small-title">GET TO KNOW US</p>
+
+            <h2>About <span>Aura Clicks</span></h2>
+
+            <p class="about-text">
+                Aura Clicks is a creative photography and event
+                management brand. We believe every moment has a story.
+                Our mission is to capture emotions, celebrate happiness
+                and create memories that last forever.
+            </p>
+
+            <div class="about-details">
+
+                <div>
+                    <h3>Why Choose Us?</h3>
+
+                    <ul>
+                        <li>Creative and professional photography</li>
+                        <li>High-quality pictures and videos</li>
+                        <li>Affordable photography packages</li>
+                        <li>Friendly and reliable service</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>How It Works</h3>
+
+                    <ol>
+                        <li>Choose your photography service</li>
+                        <li>Contact us and book your event</li>
+                        <li>Enjoy your beautiful memories</li>
+                    </ol>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section">
+
+            <p class="small-title">WHAT WE OFFER</p>
+
+            <h2>Our <span>Services</span></h2>
+
+            <p class="section-text">
+                Making your special occasions unforgettable.
+            </p>
+
+            <div id="serviceContainer" class="service-grid">
+                <!-- JavaScript generates service cards here -->
+            </div>
+
+            <p id="cartMessage"></p>
+
+        </section>
+
+
+        <!-- PRICING SECTION -->
+        <section id="pricing" class="section pricing">
+
+            <p class="small-title">OUR PACKAGES</p>
+
+            <h2>Photography <span>Pricing</span></h2>
+
+            <table>
+
+                <caption>Our Photography Packages</caption>
+
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Services</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Basic</td>
+                        <td>Photography</td>
+                        <td>₹5,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Premium</td>
+                        <td>Photography + Video</td>
+                        <td>₹10,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Luxury</td>
+                        <td>Photography + Video + Album</td>
+                        <td>₹20,000</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p class="note">
+                * Prices are sample project prices and may vary by event.
+            </p>
+
+        </section>
+
+
+        <!-- FIND US SECTION -->
+        <section id="location" class="section">
+
+            <p class="small-title">FIND US</p>
+
+            <h2>Let's Create <span>Memories</span></h2>
+
+            <div class="map-container">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Nuzvid,Andhra%20Pradesh&output=embed"
+                    title="Aura Clicks location map"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section contact">
+
+            <p class="small-title">GET IN TOUCH</p>
+
+            <h2>Book Your <span>Event</span></h2>
+
+            <p class="section-text">
+                Have a special occasion coming up?
+                Send us an enquiry!
+            </p>
+
+            <form id="contactForm">
+
+                <label for="name">Your Name</label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="Enter your name">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email">
+
+                <label for="message">Your Message</label>
+
+                <textarea id="message"
+                          rows="5"
+                          placeholder="Tell us about your event"></textarea>
+
+                <button type="submit" class="btn">
+                    Send Enquiry
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   class="external-link"
+                   target="_blank"
+                   rel="noopener noreferrer">Instagram</a>
+
+                <a href="https://www.youtube.com/"
+                   class="external-link"
+                   target="_blank"
+                   rel="noopener noreferrer">YouTube</a>
+
+                <a href="mailto:auraclicks@example.com">
+                    Email Us
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>AURA <span>CLICKS.</span></h2>
+
+        <p>Every Click Tells a Story.</p>
+
+        <p>© <span id="year"></span> Aura Clicks. All Rights Reserved.</p>
+
+        <a href="#home">Back to Top ↑</a>
+
+    </footer>
+
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="topBtn" aria-label="Back to top">↑</button>
+
+</body>
+</html>
