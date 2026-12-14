@@ -30,42 +30,42 @@ let services = [
         name: "Wedding Photography",
         description: "Capture every beautiful moment of your special day.",
         price: 5000,
-        image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600"
+        image: "assets/wedding.jpg"
     },
 
     {
         name: "Pre-Wedding Shoot",
         description: "Beautiful romantic photographs before your wedding.",
         price: 4000,
-        image: "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600"
+        image:"assets/prewedding.jpg"
     },
 
     {
         name: "Portrait Photography",
         description: "Professional portraits that show your personality.",
         price: 2000,
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+        image: "assets/protrait.jpg"
     },
 
     {
         name: "Birthday Photography",
         description: "Save your birthday celebrations as special memories.",
         price: 3000,
-        image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600"
+        image: "assets/birthday.jpg"
     },
 
     {
         name: "Event Photography",
         description: "Capture every memorable moment of your events.",
         price: 6000,
-        image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600"
+        image: "assets/event.jpg"
     },
 
     {
         name: "Product Photography",
         description: "Creative product images for your business and brand.",
         price: 2500,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+        image: "assets/product.jpg"
     }
 ];
 
@@ -106,28 +106,29 @@ services.forEach(function(service, index) {
     serviceList.appendChild(card);
 
 });
-
-
-// 6. ADD TO CART COUNTER
+// 6. ADD TO CART AND REMOVE ITEMS
+let cartItems = [];
 let cartCount = 0;
-
 let cartCounter = document.getElementById("cart-count");
-
-let cartMessage = document.getElementById("cart-message");
-
 let cartButtons = document.querySelectorAll(".add-cart");
-
+let cartToggle = document.getElementById("cart-toggle");
+let cartPopup = document.getElementById("cart-popup");
+let cartContainer = document.getElementById("cart-items");
+let closeCart = document.getElementById("close-cart");
+let cartMessage = document.getElementById("cart-message");
+// ADD ITEMS TO CART
 cartButtons.forEach(function(button) {
-
     button.addEventListener("click", function() {
-
         let index = Number(button.dataset.index);
 
         let selectedService = services[index];
 
-        cartCount++;
+        cartItems.push({
+            id: Date.now() + Math.random(),
+            name: selectedService.name
+        });
 
-        cartCounter.textContent = cartCount;
+        updateCart();
 
         cartMessage.textContent =
             selectedService.name + " added to your cart!";
@@ -135,8 +136,81 @@ cartButtons.forEach(function(button) {
     });
 
 });
+// OPEN AND CLOSE CART
+cartToggle.addEventListener("click", function() {
+
+    cartPopup.hidden = !cartPopup.hidden;
+
+    updateCart();
+
+});
+// CLOSE CART BUTTON
+closeCart.addEventListener("click", function() {
+
+    cartPopup.hidden = true;
+
+});
 
 
+// UPDATE CART
+
+function updateCart() {
+
+    cartCount = cartItems.length;
+
+    cartCounter.textContent = cartCount;
+
+    cartContainer.innerHTML = "";
+
+    if (cartItems.length === 0) {
+
+        cartContainer.textContent = "Your cart is empty!";
+
+        return;
+    }
+
+    cartItems.forEach(function(item) {
+
+        let itemDiv = document.createElement("div");
+
+        itemDiv.className = "cart-item";
+
+        let itemName = document.createElement("span");
+
+        itemName.textContent = item.name;
+
+        let removeButton = document.createElement("button");
+
+        removeButton.textContent = "Remove";
+
+        removeButton.className = "remove-btn";
+
+        // REMOVE SELECTED ITEM
+
+        removeButton.addEventListener("click", function() {
+
+            cartItems = cartItems.filter(function(cartItem) {
+
+                return cartItem.id !== item.id;
+
+            });
+
+            updateCart();
+
+            cartMessage.textContent =
+                item.name + " removed from your cart!";
+
+        });
+
+        itemDiv.appendChild(itemName);
+
+        itemDiv.appendChild(removeButton);
+
+        cartContainer.appendChild(itemDiv);
+
+    });
+
+}
 // 7. DARK AND LIGHT THEME TOGGLE
 let themeButton = document.getElementById("theme-btn");
 
