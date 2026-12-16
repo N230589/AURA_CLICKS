@@ -1,325 +1,555 @@
 
-// 1. WELCOME ALERT
-alert("Welcome to Aura Clicks! Let's capture beautiful memories.");
 
+/* =========================================
+   1. WELCOME MESSAGE AND GREETING
+========================================= */
 
-// 2. TIME-BASED GREETING
-let greeting = document.getElementById("greeting");
+// Display greeting according to the time
+const greeting = document.getElementById("greeting");
 
-let currentHour = new Date().getHours();
+const currentHour = new Date().getHours();
 
-if (currentHour < 12) {
-    greeting.textContent = "Good Morning! Have a beautiful day.";
+if (greeting) {
+    if (currentHour < 12) {
+        greeting.textContent = "Good Morning! Welcome to Aura Clicks.";
+    } 
+    else if (currentHour < 17) {
+        greeting.textContent = "Good Afternoon! Welcome to Aura Clicks.";
+    } 
+    else {
+        greeting.textContent = "Good Evening! Welcome to Aura Clicks.";
+    }
 }
-else if (currentHour < 17) {
-    greeting.textContent = "Good Afternoon! Make every moment special.";
+
+
+/* =========================================
+   2. FOOTER YEAR
+========================================= */
+
+const year = document.getElementById("year");
+
+if (year) {
+    year.textContent = new Date().getFullYear();
 }
-else {
-    greeting.textContent = "Good Evening! Let's create beautiful memories.";
-}
 
 
-// 3. AUTOMATIC FOOTER YEAR
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+/* =========================================
+   3. PHOTOGRAPHY SERVICES
+========================================= */
 
+// Array containing photography service details
 
-// 4. SERVICES ARRAY
-let services = [
+const services = [
     {
         name: "Wedding Photography",
-        description: "Capture every beautiful moment of your special day.",
-        price: 5000,
-        image: "assets/wedding.jpg"
+        image: "assets/wedding.jpg",
+        description: "Capture your beautiful wedding moments.",
+        price: 5000
     },
 
     {
-        name: "Pre-Wedding Shoot",
-        description: "Beautiful romantic photographs before your wedding.",
-        price: 4000,
-        image:"assets/prewedding.jpg"
+        name: "Pre-Wedding Photography",
+        image: "assets/prewedding.jpg",
+        description: "Beautiful pre-wedding photoshoots.",
+        price: 4000
     },
 
     {
         name: "Portrait Photography",
-        description: "Professional portraits that show your personality.",
-        price: 2000,
-        image: "assets/protrait.jpg"
+        image: "assets/protrait.jpg",
+        description: "Creative and professional portraits.",
+        price: 2000
     },
 
     {
         name: "Birthday Photography",
-        description: "Save your birthday celebrations as special memories.",
-        price: 3000,
-        image: "assets/birthday.jpg"
+        image: "assets/birthday.jpg",
+        description: "Save your birthday memories forever.",
+        price: 2500
     },
 
     {
         name: "Event Photography",
-        description: "Capture every memorable moment of your events.",
-        price: 6000,
-        image: "assets/event.jpg"
+        image: "assets/event.jpg",
+        description: "Capture every special event.",
+        price: 3500
     },
 
     {
         name: "Product Photography",
-        description: "Creative product images for your business and brand.",
-        price: 2500,
-        image: "assets/product.jpg"
+        image: "assets/product.jpg",
+        description: "Professional photographs for products.",
+        price: 3000
     }
 ];
 
 
-// 5. GENERATE SERVICE CARDS USING LOOP
-let serviceList = document.getElementById("service-list");
+// Get service container
+const serviceList = document.getElementById("service-list");
 
-services.forEach(function(service, index) {
 
-    let card = document.createElement("article");
+// Display services on the webpage
 
-    card.className = "service-card";
+if (serviceList) {
 
-    card.innerHTML = `
-        <img src="${service.image}" alt="${service.name}">
+    services.forEach(function(service, index) {
 
-        <div class="service-content">
+        const serviceCard = document.createElement("div");
 
-            <h3>${service.name}</h3>
+        serviceCard.className = "service-card";
 
-            <p>${service.description}</p>
+        serviceCard.innerHTML = `
+            <img src="${service.image}" alt="${service.name}">
 
-            <div class="service-bottom">
+            <div class="service-content">
 
-                <span class="service-price">
-                    ₹${service.price.toLocaleString("en-IN")}
-                </span>
+                <h3>${service.name}</h3>
 
-                <button class="add-cart" data-index="${index}">
-                    Add to Cart
-                </button>
+                <p>${service.description}</p>
+
+                <div class="service-bottom">
+
+                    <span class="service-price">
+                        ₹${service.price}
+                    </span>
+
+                    <button
+                        class="add-cart"
+                        type="button"
+                        data-index="${index}">
+
+                        Add to Cart
+
+                    </button>
+
+                </div>
 
             </div>
+        `;
 
-        </div>
-    `;
-
-    serviceList.appendChild(card);
-
-});
-// 6. ADD TO CART AND REMOVE ITEMS
-let cartItems = [];
-let cartCount = 0;
-let cartCounter = document.getElementById("cart-count");
-let cartButtons = document.querySelectorAll(".add-cart");
-let cartToggle = document.getElementById("cart-toggle");
-let cartPopup = document.getElementById("cart-popup");
-let cartContainer = document.getElementById("cart-items");
-let closeCart = document.getElementById("close-cart");
-let cartMessage = document.getElementById("cart-message");
-// ADD ITEMS TO CART
-cartButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        let index = Number(button.dataset.index);
-
-        let selectedService = services[index];
-
-        cartItems.push({
-            id: Date.now() + Math.random(),
-            name: selectedService.name
-        });
-
-        updateCart();
-
-        cartMessage.textContent =
-            selectedService.name + " added to your cart!";
+        serviceList.appendChild(serviceCard);
 
     });
 
-});
-// OPEN AND CLOSE CART
-cartToggle.addEventListener("click", function() {
-
-    cartPopup.hidden = !cartPopup.hidden;
-
-    updateCart();
-
-});
-// CLOSE CART BUTTON
-closeCart.addEventListener("click", function() {
-
-    cartPopup.hidden = true;
-
-});
+}
 
 
-// UPDATE CART
+/* =========================================
+   4. SHOPPING CART
+========================================= */
 
-function updateCart() {
+// Store selected services
+let cart = [];
 
-    cartCount = cartItems.length;
+const cartCount = document.getElementById("cart-count");
+const cartToggle = document.getElementById("cart-toggle");
+const cartPopup = document.getElementById("cart-popup");
+const cartItems = document.getElementById("cart-items");
+const closeCart = document.getElementById("close-cart");
 
-    cartCounter.textContent = cartCount;
+const cartMessage = document.getElementById("cart-message");
+const serviceCartMessage = document.getElementById("service-cart-message");
 
-    cartContainer.innerHTML = "";
 
-    if (cartItems.length === 0) {
+// Update cart count
+function updateCartCount() {
 
-        cartContainer.textContent = "Your cart is empty!";
+    if (cartCount) {
+        cartCount.textContent = cart.length;
+    }
+
+}
+
+
+// Display cart items
+function displayCart() {
+
+    if (!cartItems) {
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
 
         return;
     }
 
-    cartItems.forEach(function(item) {
+    cart.forEach(function(item, index) {
 
-        let itemDiv = document.createElement("div");
+        const itemElement = document.createElement("div");
 
-        itemDiv.className = "cart-item";
+        itemElement.className = "cart-item";
 
-        let itemName = document.createElement("span");
+        const itemName = document.createElement("span");
 
         itemName.textContent = item.name;
 
-        let removeButton = document.createElement("button");
+        const removeButton = document.createElement("button");
 
         removeButton.textContent = "Remove";
 
         removeButton.className = "remove-btn";
 
-        // REMOVE SELECTED ITEM
+        removeButton.type = "button";
 
         removeButton.addEventListener("click", function() {
 
-            cartItems = cartItems.filter(function(cartItem) {
+            cart.splice(index, 1);
 
-                return cartItem.id !== item.id;
+            updateCartCount();
 
-            });
+            displayCart();
 
-            updateCart();
-
-            cartMessage.textContent =
-                item.name + " removed from your cart!";
+            if (cartMessage) {
+                cartMessage.textContent = "Item removed from cart.";
+            }
 
         });
 
-        itemDiv.appendChild(itemName);
+        itemElement.appendChild(itemName);
 
-        itemDiv.appendChild(removeButton);
+        itemElement.appendChild(removeButton);
 
-        cartContainer.appendChild(itemDiv);
+        cartItems.appendChild(itemElement);
 
     });
 
 }
-// 7. DARK AND LIGHT THEME TOGGLE
-let themeButton = document.getElementById("theme-btn");
-
-themeButton.addEventListener("click", function() {
-
-    document.body.classList.toggle("light");
-
-    if (document.body.classList.contains("light")) {
-        themeButton.textContent = "☾";
-    }
-    else {
-        themeButton.textContent = "☀";
-    }
-
-});
 
 
-// 8. CONTACT FORM VALIDATION
-let contactForm = document.getElementById("contact-form");
+// Add services to cart using event delegation
+if (serviceList) {
 
-let formError = document.getElementById("form-error");
+    serviceList.addEventListener("click", function(event) {
 
-let formSuccess = document.getElementById("form-success");
+        const button = event.target.closest(".add-cart");
 
-contactForm.addEventListener("submit", function(event) {
+        if (!button) {
+            return;
+        }
 
-    event.preventDefault();
+        const serviceIndex = Number(button.dataset.index);
 
-    let name = document.getElementById("name").value.trim();
+        const selectedService = services[serviceIndex];
 
-    let email = document.getElementById("email").value.trim();
+        if (!selectedService) {
+            return;
+        }
 
-    let message = document.getElementById("message").value.trim();
+        cart.push(selectedService);
 
-    formError.textContent = "";
+        updateCartCount();
 
-    formSuccess.textContent = "";
+        displayCart();
 
-    // Check name
-    if (name.length < 3) {
-        formError.textContent =
-            "Please enter a name with at least 3 characters.";
-        return;
-    }
+        if (serviceCartMessage) {
+            serviceCartMessage.textContent =
+                selectedService.name + " added to cart successfully!";
+        }
 
-    // Check email
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        formError.textContent =
-            "Please enter a valid email address.";
-        return;
-    }
-
-    // Check message
-    if (message.length < 10) {
-        formError.textContent =
-            "Message must contain at least 10 characters.";
-        return;
-    }
-
-    // Success message
-    formSuccess.textContent =
-        "Thank you, " + name + "! Your enquiry has been validated.";
-
-    contactForm.reset();
-
-});
-
-
-// 9. BACK TO TOP BUTTON
-let topButton = document.getElementById("top-btn");
-
-window.addEventListener("scroll", function() {
-
-    if (window.scrollY > 300) {
-        topButton.style.display = "block";
-    }
-    else {
-        topButton.style.display = "none";
-    }
-
-});
-
-topButton.addEventListener("click", function() {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
     });
 
-});
+}
 
 
-// 10. CONFIRM BEFORE OPENING EXTERNAL LINKS
-let externalLinks = document.querySelectorAll(".external-link");
+// Open cart
+if (cartToggle && cartPopup) {
+
+    cartToggle.addEventListener("click", function() {
+
+        cartPopup.hidden = !cartPopup.hidden;
+
+        displayCart();
+
+    });
+
+}
+
+
+// Close cart
+if (closeCart && cartPopup) {
+
+    closeCart.addEventListener("click", function() {
+
+        cartPopup.hidden = true;
+
+    });
+
+}
+
+
+/* =========================================
+   5. DARK AND LIGHT THEME
+========================================= */
+
+const themeButton = document.getElementById("theme-btn");
+
+if (themeButton) {
+
+    themeButton.addEventListener("click", function() {
+
+        document.body.classList.toggle("light");
+
+        if (document.body.classList.contains("light")) {
+
+            themeButton.textContent = "☾";
+
+        } 
+        else {
+
+            themeButton.textContent = "☀";
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   6. CONTACT FORM VALIDATION
+========================================= */
+
+const contactForm = document.getElementById("contact-form");
+
+const nameInput = document.getElementById("name");
+
+const emailInput = document.getElementById("email");
+
+const messageInput = document.getElementById("message");
+
+const formError = document.getElementById("form-error");
+
+const formSuccess = document.getElementById("form-success");
+
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function(event) {
+
+        // Prevent page refresh
+        event.preventDefault();
+
+        // Clear previous messages
+        if (formError) {
+            formError.textContent = "";
+        }
+
+        if (formSuccess) {
+            formSuccess.textContent = "";
+        }
+
+
+        const name = nameInput.value.trim();
+
+        const email = emailInput.value.trim();
+
+        const message = messageInput.value.trim();
+
+
+        // Check empty fields
+        if (name === "" || email === "" || message === "") {
+
+            formError.textContent = "Please fill in all fields.";
+
+            return;
+
+        }
+
+
+        // Check email format
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+            formError.textContent = "Please enter a valid email address.";
+
+            return;
+
+        }
+
+
+        // Display success message
+        formSuccess.textContent =
+            "Thank you, " + name + "! Your enquiry has been submitted.";
+
+        // Clear form fields
+        contactForm.reset();
+
+    });
+
+}
+
+
+/* =========================================
+   7. BACK TO TOP BUTTON
+========================================= */
+
+const topButton = document.getElementById("top-btn");
+
+if (topButton) {
+
+    window.addEventListener("scroll", function() {
+
+        if (window.scrollY > 300) {
+
+            topButton.style.display = "block";
+
+        } 
+        else {
+
+            topButton.style.display = "none";
+
+        }
+
+    });
+
+
+    topButton.addEventListener("click", function() {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+}
+
+
+/* =========================================
+   8. CONFIRM BEFORE OPENING EXTERNAL LINKS
+========================================= */
+
+const externalLinks = document.querySelectorAll(".external-link");
 
 externalLinks.forEach(function(link) {
 
     link.addEventListener("click", function(event) {
 
-        let confirmation = confirm(
-            "Do you want to open this external website?"
+        const answer = confirm(
+            "Do you want to visit this external website?"
         );
 
-        if (!confirmation) {
+        if (!answer) {
+
             event.preventDefault();
+
         }
 
     });
 
 });
+
+
+/* =========================================
+   9. LAB TASK 2 - PROMPT FUNCTION
+========================================= */
+
+const promptButton = document.getElementById("service-prompt-btn");
+
+const promptResult = document.getElementById("prompt-result");
+
+if (promptButton) {
+
+    promptButton.addEventListener("click", function() {
+
+        const choice = prompt(
+            "Which photography service do you need?\n" +
+            "1. Wedding Photography\n" +
+            "2. Portrait Photography\n" +
+            "3. Birthday Photography\n" +
+            "4. Event Photography"
+        );
+
+        if (choice === null) {
+
+            promptResult.textContent = "Service selection cancelled.";
+
+            return;
+
+        }
+
+        const selectedChoice = choice.trim();
+
+        const serviceChoices = {
+            "1": "Wedding Photography",
+            "2": "Portrait Photography",
+            "3": "Birthday Photography",
+            "4": "Event Photography"
+        };
+
+        if (serviceChoices[selectedChoice]) {
+
+            promptResult.textContent =
+                "You selected: " + serviceChoices[selectedChoice];
+
+        } 
+        else {
+
+            promptResult.textContent =
+                "Invalid choice. Please select a number from 1 to 4.";
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   10. LAB TASK 2 - AUDIO PLAYER
+========================================= */
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+const musicButton = document.getElementById("musicButton");
+
+if (backgroundMusic && musicButton) {
+
+    musicButton.addEventListener("click", async function() {
+
+        if (backgroundMusic.paused) {
+
+            try {
+
+                await backgroundMusic.play();
+
+                musicButton.innerHTML =
+                    '<i class="fa-solid fa-pause"></i> Music Off';
+
+            } 
+            catch (error) {
+
+                alert("Please add the music file to the audio folder.");
+
+            }
+
+        } 
+        else {
+
+            backgroundMusic.pause();
+
+            musicButton.innerHTML =
+                '<i class="fa-solid fa-play"></i> Music On';
+
+        }
+
+    });
+
+
+    // Update button when audio finishes
+    backgroundMusic.addEventListener("ended", function() {
+
+        musicButton.innerHTML =
+            '<i class="fa-solid fa-play"></i> Music On';
+
+    });
+
+}
