@@ -10,10 +10,26 @@
     <link rel="icon" href="assets/logo.jpg">
     <link rel="stylesheet" href="style.css">
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Lab Task 2: Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Lab Task 2: AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Internal CSS Demonstration -->
+    <style>
+        .lab-inline-demo {
+            color: var(--primary);
+            text-align: center;
+        }
+    </style>
+
+    <!-- External JavaScript -->
     <script src="script.js" defer></script>
 </head>
 
@@ -33,26 +49,30 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#showcase">Showcase</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-                <button id="cart-toggle" class="cart">
-                        Cart (<span id="cart-count">0</span>)
+
+            <div class="nav-actions">
+                <button id="theme-btn" class="theme-btn"
+                    type="button" aria-label="Toggle light and dark theme">
+                    ☀
                 </button>
 
-                <div id="cart-popup" class="cart-popup" hidden>
+                <button id="cart-toggle" class="cart" type="button">
+                    Cart (<span id="cart-count">0</span>)
+                </button>
+            </div>
 
-                    <h2>Shopping Cart</h2>
+            <div id="cart-popup" class="cart-popup" hidden>
+                <h2>Shopping Cart</h2>
+                <div id="cart-items"></div>
+                <p id="cart-message" aria-live="polite"></p>
+                <button id="close-cart" type="button">Close</button>
+            </div>
 
-                    <div id="cart-items"></div>
-
-                    <p id="cart-message"></p>
-
-                    <button id="close-cart">Close</button>
-
-                </div>
         </nav>
     </header>
-
 
     <main>
 
@@ -63,7 +83,10 @@
                 <div class="hero-text">
                     <p class="small-heading">WELCOME TO AURA CLICKS</p>
 
-                    <h1>Every Picture<br> Tells a <span>Beautiful Story.</span></h1>
+                    <h1>
+                        Every Picture<br>
+                        Tells a <span>Beautiful Story.</span>
+                    </h1>
 
                     <p id="greeting" class="greeting"></p>
 
@@ -72,12 +95,13 @@
                         into timeless memories that stay with you forever.
                     </p>
 
-                    <a href="#services" class="btn">Explore Services ↗</a>
+                    <a href="#services" class="btn">
+                        Explore Services ↗
+                    </a>
                 </div>
 
                 <div class="hero-image">
-                    <img
-                        src="assets/photography.jpg"
+                    <img src="assets/photography.jpg"
                         alt="Beautiful wedding photography moment">
                 </div>
 
@@ -97,12 +121,12 @@
             <div class="about-grid">
 
                 <div class="about-image">
-                    <img
-                        src="assets/camera.jpg"
+                    <img src="assets/camera.jpg"
                         alt="Professional camera used for photography">
                 </div>
 
                 <div class="about-content">
+
                     <h3>Creating Memories That Last Forever</h3>
 
                     <p>
@@ -128,8 +152,8 @@
                         <li>Send us your enquiry.</li>
                         <li>Confirm your booking with our team.</li>
                     </ol>
-                </div>
 
+                </div>
             </div>
         </section>
 
@@ -144,11 +168,12 @@
                     <p>Beautiful photography for every special occasion.</p>
                 </div>
 
-                <div class="service-grid" id="service-list">
-                    <!-- JavaScript generates service cards here -->
-                </div>
+                <!-- JavaScript generates service cards here -->
+                <div class="service-grid" id="service-list"></div>
 
-                <p id="cart-message" class="cart-message" aria-live="polite"></p>
+                <p id="service-cart-message"
+                    class="cart-message" aria-live="polite">
+                </p>
 
             </div>
         </section>
@@ -164,6 +189,7 @@
             </div>
 
             <div class="table-wrapper">
+
                 <table class="pricing-table">
 
                     <caption>Photography Package Price List</caption>
@@ -205,40 +231,229 @@
         </section>
 
 
-        <!-- 6. FIND US -->
-        <section class="section location-section" id="location">
+        <!-- 6. LAB TASK 2: AUDIO AND MUSIC CONTROL -->
+        <section class="section media-section" id="music">
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="small-heading">VISIT OUR LOCATION</p>
-                    <h2>Find <span>Us</span></h2>
-                    <p>We would love to hear about your next celebration.</p>
+                    <p class="small-heading">A LITTLE AMBIENCE</p>
+                    <h2>Photography <span>Music</span></h2>
+                    <p>
+                        Listen to a calm background track while exploring our work.
+                    </p>
                 </div>
 
-                <div class="map-container">
-                    <iframe
-                        src="https://www.google.com/maps?q=Vizianagram,Andhra%20Pradesh&output=embed"
-                        title="Map showing Vizianagram, Andhra Pradesh"
-                        loading="lazy">
-                    </iframe>
+                <div class="media-panel">
+
+                    <i class="fa-solid fa-music media-icon"
+                        aria-hidden="true"></i>
+
+                    <h3>Aura Clicks Theme</h3>
+
+                    <p>
+                        Audio will play only when you choose to turn it on.
+                    </p>
+
+                    <!-- Audio Player -->
+                    <audio id="backgroundMusic" controls preload="none">
+                        <source src="audio/welcome.mpeg"
+                            type="audio/mpeg">
+
+                        Your browser does not support the audio element.
+                    </audio>
+
+                    <button id="musicButton"
+                        class="btn music-control" type="button">
+
+                        <i class="fa-solid fa-play"
+                            aria-hidden="true"></i>
+
+                        Audio On
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 7. LAB TASK 2: VIDEO AND YOUTUBE IFRAME -->
+        <section class="section container" id="showcase">
+
+            <div class="section-heading">
+                <p class="small-heading">BEHIND THE LENS</p>
+
+                <h2>Our <span>Photography Showcase</span></h2>
+
+                <p>
+                    Watch a short introduction to photography and our creative process.
+                </p>
+            </div>
+
+            <div class="showcase-grid">
+
+                <!-- Local Video Player -->
+                <div class="video-card">
+
+                    <h3>
+                        <i class="fa-solid fa-film"
+                            aria-hidden="true"></i>
+                        Aura Clicks Video
+                    </h3>
+
+                    <video controls preload="metadata"
+                        poster="assets/video-poster.jpg">
+
+                        <source src="video/promotionvideo.mp4"
+                            type="video/mp4">
+
+                        Your browser does not support the video element.
+                    </video>
+                </div>
+                <!-- YouTube Video Iframe -->
+                <div class="video-card">
+
+                    <h3>
+                        <i class="fa-brands fa-youtube"
+                            aria-hidden="true"></i>
+                        Photography Inspiration
+                    </h3>
+
+                    <div class="youtube-frame">
+
+                        <!-- Replace VIDEO_ID with a real YouTube video ID -->
+                        <iframe
+                            src="https://www.youtube.com/embed/OLaKNeR9TqK"
+                            title="Photography inspiration "
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 8. LAB TASK 2: CSS GRID ALIGNMENT -->
+        <section class="section practice-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="small-heading">DESIGN DETAILS</p>
+                    <h2>Creative <span>Layout</span></h2>
+                    <p>Our photography work, arranged with care and balance.</p>
+                </div>
+
+                <!-- Left, Centre and Right Alignment -->
+                <div class="alignment-demo" data-aos="fade-up">
+
+                    <div class="left-box">
+                        <i class="fa-solid fa-camera"
+                            aria-hidden="true"></i>
+                        LEFT
+                    </div>
+
+                    <div class="center-box">
+                        <i class="fa-solid fa-image"
+                            aria-hidden="true"></i>
+                        CENTRE
+                    </div>
+
+                    <div class="right-box">
+                        <i class="fa-solid fa-heart"
+                            aria-hidden="true"></i>
+                        RIGHT
+                    </div>
+
+                </div>
+
+
+                <!-- Responsive Grid Cards -->
+                <div class="practice-grid" data-aos="fade-up">
+
+                    <article class="practice-card">
+                        <i class="fa-solid fa-camera-retro"
+                            aria-hidden="true"></i>
+
+                        <h3>Portraits</h3>
+
+                        <p>
+                            Beautiful portraits that capture personality.
+                        </p>
+                    </article>
+
+
+                    <article class="practice-card">
+                        <i class="fa-solid fa-ring"
+                            aria-hidden="true"></i>
+
+                        <h3>Weddings</h3>
+
+                        <p>
+                            Special moments preserved for a lifetime.
+                        </p>
+                    </article>
+
+
+                    <article class="practice-card">
+                        <i class="fa-solid fa-cake-candles"
+                            aria-hidden="true"></i>
+
+                        <h3>Celebrations</h3>
+
+                        <p>
+                            Every smile and celebration remembered.
+                        </p>
+                    </article>
+
                 </div>
 
             </div>
         </section>
 
 
-        <!-- 7. CONTACT / ORDER ENQUIRY -->
+        <!-- 9. GOOGLE MAPS IFRAME -->
+        <section class="section location-section" id="location">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="small-heading">VISIT OUR LOCATION</p>
+                    <h2>Find <span>Us</span></h2>
+                    <p>
+                        We would love to hear about your next celebration.
+                    </p>
+                </div>
+
+                <div class="map-container">
+
+                    <iframe
+                        src="https://www.google.com/maps?q=Vizianagaram,Andhra%20Pradesh&output=embed"
+                        title="Map showing Vizianagaram, Andhra Pradesh"
+                        loading="lazy">
+                    </iframe>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 10. CONTACT / ORDER ENQUIRY -->
         <section class="section container" id="contact">
 
             <div class="section-heading">
                 <p class="small-heading">LET'S CONNECT</p>
                 <h2>Book Your <span>Moments</span></h2>
-                <p>Tell us about your event. Let's make it memorable!</p>
+                <p>
+                    Tell us about your event. Let's make it memorable!
+                </p>
             </div>
 
             <div class="contact-grid">
 
                 <div class="contact-info">
+
                     <h3>Let's Create Something Beautiful</h3>
 
                     <p>
@@ -246,75 +461,202 @@
                         Contact Aura Clicks for your photography needs.
                     </p>
 
-                    <p>✉ Email: 
+                    <p>
+                        ✉ Email:
                         <a href="mailto:chidagalaanu@gmail.com">
                             chidagalaanu@gmail.com
                         </a>
                     </p>
 
-                    <p>📍 Location: Vizianagaram, Andhra Pradesh</p>
+                    <p>
+                        📍 Location: Vizianagaram, Andhra Pradesh
+                    </p>
 
+
+                    <!-- Social Media Links -->
                     <div class="social-links">
-                        <a class="external-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a class="external-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a class="external-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                        <a class="external-link"
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="fa-brands fa-instagram"
+                                aria-hidden="true"></i>
+                            Instagram
+                        </a>
+
+
+                        <a class="external-link"
+                            href="https://www.linkedin.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="fa-brands fa-linkedin"
+                                aria-hidden="true"></i>
+                            LinkedIn
+                        </a>
+
+
+                        <a class="external-link"
+                            href="https://github.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            <i class="fa-brands fa-github"
+                                aria-hidden="true"></i>
+                            GitHub
+                        </a>
+
                     </div>
+
+
+                    <!-- JavaScript Prompt Button -->
+                    <button id="service-prompt-btn"
+                        class="btn prompt-btn" type="button">
+
+                        <i class="fa-solid fa-comment-dots"
+                            aria-hidden="true"></i>
+
+                        Choose a Service
+                    </button>
+
+                    <p id="prompt-result"
+                        class="prompt-result" aria-live="polite">
+                    </p>
+
                 </div>
 
 
+                <!-- Contact Form -->
                 <form id="contact-form" class="contact-form">
 
                     <div class="form-group">
                         <label for="name">Your Name</label>
-                        <input type="text" id="name" placeholder="Enter your name">
+
+                        <input type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            required>
                     </div>
+
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" placeholder="Enter your email">
+
+                        <input type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required>
                     </div>
+
 
                     <div class="form-group">
                         <label for="message">Your Message</label>
-                        <textarea id="message" rows="5" placeholder="Tell us about your event"></textarea>
+
+                        <textarea id="message"
+                            rows="5"
+                            placeholder="Tell us about your event"
+                            required></textarea>
                     </div>
 
-                    <p id="form-error" class="form-error" aria-live="polite"></p>
-                    <p id="form-success" class="form-success" aria-live="polite"></p>
 
-                    <button type="submit" class="btn submit-btn">Send Enquiry ↗</button>
+                    <p id="form-error"
+                        class="form-error" aria-live="polite">
+                    </p>
+
+                    <p id="form-success"
+                        class="form-success" aria-live="polite">
+                    </p>
+
+
+                    <button type="submit" class="btn submit-btn">
+                        Send Enquiry ↗
+                    </button>
 
                 </form>
 
             </div>
         </section>
 
+
+        <!-- 11. INLINE CSS DEMONSTRATION -->
+        <section class="container inline-demo-section">
+
+            <p class="lab-inline-demo" style="font-weight: 700;">
+                Every moment deserves to be remembered.
+            </p>
+
+        </section>
+
     </main>
 
 
-    <!-- 8. FOOTER -->
+    <!-- 12. FOOTER -->
     <footer class="footer">
+
         <div class="container footer-content">
 
             <div>
+
                 <a href="#home" class="logo footer-logo">
+
                     <span class="logo-icon">A</span>
-                    <span>AURA <small>CLICKS</small></span>
+
+                    <span>
+                        AURA <small>CLICKS</small>
+                    </span>
+
                 </a>
 
                 <p>Capturing moments. Creating memories.</p>
-                <p>© <span id="year"></span> Aura Clicks. All rights reserved.</p>
+
+                <p>
+                    © <span id="year"></span>
+                    Aura Clicks. All rights reserved.
+                </p>
             </div>
 
-            <a href="#top" class="back-link"></a>
-
         </div>
+
     </footer>
 
 
-    <!-- BACK TO TOP BUTTON -->
-    <button id="top-btn" aria-label="Back to top">↑</button>
+    <!-- Floating Back-to-Top Button -->
+    <button id="top-btn"
+        aria-label="Back to top"
+        type="button">
+        ↑
+    </button>
+
+
+    <!-- 13. INLINE JAVASCRIPT DEMONSTRATION -->
+    <button id="inline-welcome-btn"
+        class="inline-demo-button"
+        type="button"
+        onclick="alert('Welcome to Aura Clicks!')">
+
+        Quick Welcome
+    </button>
+
+
+    <!-- AOS JavaScript CDN -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+    <!-- Internal JavaScript Demonstration -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (window.AOS) {
+                AOS.init({
+                    duration: 700,
+                    once: true
+                });
+            }
+
+        });
+    </script>
 
 </body>
 </html>
-
